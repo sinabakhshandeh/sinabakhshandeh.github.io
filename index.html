@@ -21,14 +21,14 @@ img { image-rendering: auto; max-width: 100%; display: block; }
 
 /* ── Tokens (dark-purple palette) ───────────────────────── */
 :root {
-  --bg:      #1a0a2e;
-  --surface: #2d1444;
-  --border:  #6a2d8e;
-  --text:    #f0d0ff;
-  --muted:   #b48ac8;
-  --accent:  #ff69b4;
-  --accent2: #66ff66;
-  --shadow:  #000000;
+  --bg:      #ffffff;
+  --surface: #f2f2f2;
+  --border:  #8a8a8a;
+  --text:    #1a1a1a;
+  --muted:   #6b6b6b;
+  --accent:  #3a3a3a;
+  --accent2: #5e5e5e;
+  --shadow:  #c4c4c4;
   --pixel:   'Press Start 2P', monospace;
   --read:    'VT323', monospace;
 }
@@ -172,7 +172,7 @@ a { color: var(--accent); }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,105,180,0.05) 3px 4px);
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,0.04) 3px 4px);
 }
 .sprite { animation: bob 0.5s steps(2) infinite alternate; }
 .sprite-face { width: 64px; height: 64px; background: var(--accent); border: 2px solid var(--text); box-shadow: 3px 3px 0 var(--shadow); position: relative; }
