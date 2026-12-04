@@ -3,28 +3,29 @@
     {
       "id": "hello-world",
       "title": "Hello, World",
-      "date": "2026-11-15",
-      "tags": ["meta"],
-      "summary": "Player 1 has entered the game. Why I started this blog and what I plan to write about.",
+      "date": "2026-12-04",
+      "tags": [
+        "meta"
+      ],
+      "summary": "Player 1 has entered the game. Who I am and what I plan to write about here.",
       "cover": "",
       "content": [
-        { "type": "p", "text": "Welcome to my corner of the internet. This blog is where I will write about machine learning, data analysis, data visualization and the occasional trip." },
-        { "type": "h", "text": "What to expect" },
-        { "type": "list", "items": ["Notes from projects I am working on", "Small experiments with data and models", "Photos and stories from places I visit"] },
-        { "type": "p", "text": "Thanks for stopping by. Press start to continue." }
-      ]
-    },
-    {
-      "id": "nuremberg-by-the-river",
-      "title": "Nuremberg by the River",
-      "date": "2026-11-10",
-      "tags": ["travel", "photo"],
-      "summary": "A sunny afternoon at the Henkersteg, where the old town reflects perfectly in the Pegnitz.",
-      "cover": "blog/images/nuremberg-henkersteg.png",
-      "content": [
-        { "type": "p", "text": "Some places look like they were designed as a level in a game. The Henkersteg in Nuremberg is one of them: a half-timbered house, a stone tower and a covered bridge, all mirrored in the still water of the Pegnitz." },
-        { "type": "img", "src": "blog/images/nuremberg-henkersteg.png", "caption": "The Weinstadel and Henkerturm on a clear spring day." },
-        { "type": "p", "text": "Edit this post in blog/posts.json. Put new images in blog/images/ and point to them with their path." }
+        {
+          "type": "p",
+          "text": "Hi, I am Sina. I always want to have a blog, after long years, i make a first step and start one."
+        },
+        {
+          "type": "h",
+          "text": "Why a blog?"
+        },
+        {
+          "type": "p",
+          "text": "I only want to share my thoughts about things that interest me."
+        },
+        {
+          "type": "p",
+          "text": "Thanks for stopping by. Press start to continue."
+        }
       ]
     }
   ]

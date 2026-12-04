@@ -19,7 +19,7 @@
 html { -webkit-font-smoothing: none; }
 img { image-rendering: auto; max-width: 100%; display: block; }
 
-/* ── Tokens (dark-purple palette) ───────────────────────── */
+/* ── Tokens (white and gray palette) ───────────────────────── */
 :root {
   --bg:      #ffffff;
   --surface: #f2f2f2;
@@ -287,6 +287,10 @@ a { color: var(--accent); }
   color: var(--accent);
 }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.excerpt { font-family: var(--read); font-size: 20px; line-height: 1.4; color: var(--muted); max-width: 70ch; }
+.read-more { display: inline-block; margin-top: 12px; font-size: 8px; letter-spacing: 0.1em; color: var(--accent); }
+.post-card:hover .read-more, .post-card:focus-visible .read-more { text-decoration: underline; }
+.post-foot { padding: 0 28px 28px; }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .filters button {
   font-family: var(--pixel);
@@ -697,6 +701,18 @@ var TICKER = [ '► TEST ENGINEERING',
       'If you opened this file directly from disk, run a local server instead, e.g. <strong>python -m http.server</strong>.</div>';
   }
 
+  var EXCERPT_CHARS = 260;
+  function excerpt(p) {
+    var text = (p.content || []).map(function (b) {
+      return (!b.type || b.type === 'p') ? (b.text || '') : '';
+    }).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    if (!text) text = p.summary || '';
+    if (text.length <= EXCERPT_CHARS) return text;
+    var cut = text.slice(0, EXCERPT_CHARS);
+    var sp = cut.lastIndexOf(' ');
+    return (sp > EXCERPT_CHARS * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s.,;:·-]+$/, '') + '…';
+  }
+
   function renderBlogList() {
     if (loadError) { $('b-list').innerHTML = errorBox(); return; }
     var tags = ['ALL'];
@@ -718,7 +734,8 @@ var TICKER = [ '► TEST ENGINEERING',
         '<div class="thumb">' + thumb + '</div><div>' +
         '<div class="level-meta">' + fmtDate(p.date) + (tagsTxt ? ' · ' + esc(tagsTxt) : '') + '</div>' +
         '<div class="level-title">' + esc(p.title) + '</div>' +
-        '<div class="level-desc">' + esc(p.summary) + '</div></div></a>';
+        '<div class="excerpt">' + esc(excerpt(p)) + '</div>' +
+        '<span class="read-more">► READ MORE</span></div></a>';
     }).join('');
   }
 
@@ -759,7 +776,8 @@ var TICKER = [ '► TEST ENGINEERING',
       '<div class="panel-hd"><span>■ ' + fmtDate(p.date) + '</span><span>' + esc((p.tags || []).map(function (t) { return '#' + t.toUpperCase(); }).join(' ')) + '</span></div>' +
       (cover ? '<div class="post-cover"><img src="' + esc(cover) + '" alt=""></div>' : '') +
       '<header class="post-head"><h1 class="post-title">' + esc(p.title) + '</h1></header>' +
-      '<div class="post-body">' + (p.content || []).map(renderBlock).join('') + '</div>';
+      '<div class="post-body">' + (p.content || []).map(renderBlock).join('') + '</div>' +
+      '<div class="post-foot"><a class="btn" href="#blog">◄ BACK TO POSTS</a></div>';
     document.title = p.title + ' · Sina Bakhshandeh';
   }
 
