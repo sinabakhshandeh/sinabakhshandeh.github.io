@@ -433,7 +433,7 @@ a { color: var(--accent); }
     <a class="nav-logo" href="#resume">■ SINA <b>BAKHSHANDEH TALESHANI</b></a>
     <ul class="nav-links">
       <li><a href="#resume" data-nav="resume">◧ RESUME</a></li>
-      <!-- BLOG (disabled) <li><a href="#blog" data-nav="blog">■ BLOG</a></li> -->
+      <li><a href="#blog" data-nav="blog">■ BLOG</a></li>
     </ul>
     <div class="nav-status"><span class="dot"></span>ONLINE</div>
   </nav>
@@ -480,7 +480,6 @@ a { color: var(--accent); }
     <div class="tag">► SAVE POINTS · EDUCATION</div>
     <div class="levels" id="r-education"></div>
 
-<!-- BLOG (disabled)
     <div class="cta-wrap">
       <div class="stripe"></div>
       <div class="cta">
@@ -492,25 +491,20 @@ a { color: var(--accent); }
         <a class="btn" href="#blog">► PRESS START</a>
       </div>
     </div>
--->
   </main>
 
   <!-- ═══════════════ BLOG LIST ═══════════════ -->
-<!-- BLOG (disabled)
   <main id="view-blog" class="view">
     <div class="tag">► STAGE SELECT · ALL POSTS</div>
     <div class="filters" id="b-filters"></div>
     <div class="levels" id="b-list"><div class="empty">LOADING…<span class="cursor">█</span></div></div>
   </main>
--->
 
   <!-- ═══════════════ BLOG POST ═══════════════ -->
-<!-- BLOG (disabled)
   <main id="view-post" class="view">
     <div class="tag"><a href="#blog" style="color:inherit;text-decoration:none">◄ BACK TO POSTS</a></div>
     <article class="panel" id="p-article"></article>
   </main>
--->
 
   <footer class="statusbar">
     <div class="sb-live"><span class="dot"></span><span id="sb-text">SYSTEM ONLINE</span></div>
@@ -526,10 +520,9 @@ a { color: var(--accent); }
 <script>
 /* ════════════════════════════════════════════════════════
    RESUME DATA: edit this object to update the resume.
-   The blog is disabled. To restore it, uncomment the HTML blocks
-   marked "BLOG (disabled)" and set BLOG_ENABLED to true.
+   Set BLOG_ENABLED to false to hide the blog.
    ════════════════════════════════════════════════════════ */
-var BLOG_ENABLED = false;
+var BLOG_ENABLED = true;
 
 var RESUME = {
   name: 'Sina Bakhshandeh',
