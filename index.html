@@ -17,7 +17,7 @@
   border-radius: 0 !important;
 }
 html { -webkit-font-smoothing: none; }
-img { image-rendering: auto; max-width: 100%; display: block; }
+img { max-width: 100%; display: block; }
 
 /* ── Tokens (white and gray palette) ───────────────────────── */
 :root {
@@ -151,7 +151,6 @@ a { color: var(--accent); }
 .hero-sub { font-size: 8px; color: var(--muted); line-height: 2.4; margin-top: 24px; max-width: 46ch; position: relative; }
 .hero-sub strong { color: var(--text); font-weight: normal; }
 .hero-actions { margin-top: 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; position: relative; }
-.insert { font-size: 8px; color: var(--accent2); letter-spacing: 0.12em; animation: blink 1.1s steps(1) infinite; }
 
 .hero-side { display: flex; flex-direction: column; gap: 14px; }
 .cabinet {
@@ -223,10 +222,6 @@ a { color: var(--accent); }
 .info-text { font-size: 8px; color: var(--muted); line-height: 2.4; }
 .info-text strong { color: var(--text); font-weight: normal; }
 .info-text p + p { margin-top: 14px; }
-.bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.bullets li { font-size: 8px; color: var(--muted); line-height: 1.9; padding-left: 16px; position: relative; }
-.bullets li::before { content: '■'; position: absolute; left: 0; color: var(--accent); }
-.bullets li strong { color: var(--text); font-weight: normal; }
 .skill-group + .skill-group { margin-top: 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font-size: 7px; color: var(--text); background: var(--bg); border: 2px solid var(--border); padding: 6px 8px; letter-spacing: 0.08em; }
@@ -524,13 +519,10 @@ a { color: var(--accent); }
 <script>
 /* ════════════════════════════════════════════════════════
    RESUME DATA: edit this object to update the resume.
-   Set BLOG_ENABLED to false to hide the blog.
    ════════════════════════════════════════════════════════ */
-var BLOG_ENABLED = true;
 
 var RESUME = {
   name: 'Sina Bakhshandeh',
-  fullName: 'Sina Bakhshandeh Taleshani',
   eyebrow: '► PLAYER 1 · CLASS: TEST ENGINEER',
   tagline: 'I am an electrical engineering master\'s student working on automotive MOSFET testing. <strong>I build automation that makes testing faster and more reliable.</strong>',
   email: 'sina.bakhshandeh.t@gmail.com',
@@ -689,7 +681,7 @@ var TICKER = [ '► TEST ENGINEERING',
 
   /* ── Blog data ────────────────────────────────────────── */
   var posts = null, loadError = null, activeTag = 'ALL';
-  var postsReady = !BLOG_ENABLED ? null : fetch('blog/posts.json', { cache: 'no-cache' })
+  var postsReady = fetch('blog/posts.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) {
       posts = (data.posts || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
@@ -739,7 +731,7 @@ var TICKER = [ '► TEST ENGINEERING',
     }).join('');
   }
 
-  if (BLOG_ENABLED) $('b-filters').addEventListener('click', function (e) {
+  $('b-filters').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-tag]');
     if (!b) return;
     activeTag = b.getAttribute('data-tag');
@@ -786,10 +778,10 @@ var TICKER = [ '► TEST ENGINEERING',
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     var view = 'resume', postId = null;
-    if (BLOG_ENABLED && h === 'blog') view = 'blog';
-    else if (BLOG_ENABLED && h.indexOf('blog/') === 0) { view = 'post'; postId = h.slice(5); }
+    if (h === 'blog') view = 'blog';
+    else if (h.indexOf('blog/') === 0) { view = 'post'; postId = h.slice(5); }
 
-    ['resume', 'blog', 'post'].forEach(function (v) { var el = $('view-' + v); if (el) el.classList.toggle('active', v === view); });
+    ['resume', 'blog', 'post'].forEach(function (v) { $('view-' + v).classList.toggle('active', v === view); });
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       a.classList.toggle('on', a.getAttribute('data-nav') === (view === 'post' ? 'blog' : view));
     });
